@@ -1,1 +1,43 @@
 
+import os
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+MESSAGE = """ВСТАВИМ СЮДА ТВОЁ ПОЛНОЕ ПОЗДРАВЛЕНИЕ"""
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "Привет, моя хорошая! ❤️\n\n"
+        "Я приготовил для тебя кое-что особенное..."
+    )
+
+    if os.path.exists("heart.gif"):
+        with open("heart.gif", "rb") as heart:
+            await update.message.reply_animation(animation=heart)
+
+    if os.path.exists("daisies.jpg"):
+        with open("daisies.jpg", "rb") as flowers:
+            await update.message.reply_photo(
+                photo=flowers,
+                caption="🌼 Немного красоты для тебя..."
+            )
+
+    await update.message.reply_text(MESSAGE)
+
+    await update.message.reply_text(
+        "Люблю тебя очень сильно и цьомаю. ❤️"
+    )
+
+def main():
+    if not TOKEN:
+        raise RuntimeError("BOT_TOKEN не найден!")
+
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    print("Бот запущен!")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
