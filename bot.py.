@@ -8,7 +8,7 @@ TOKEN = os.getenv("BOT_TOKEN")
 MESSAGE = """ВСТАВИМ СЮДА ТВОЁ ПОЛНОЕ ПОЗДРАВЛЕНИЕ"""
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("Открой")
+    await update.message.reply_text("Надеюсь,тебе понравится")
 
     if os.path.exists("heart.gif"):
         with open("heart.gif", "rb") as heart:
