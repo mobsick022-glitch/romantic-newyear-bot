@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050505">
+<title>Для тебя ❤️</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#050505;color:#fff0f6;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+#start,#intro,#gift{width:100%;height:100vh;height:100svh;background:#050505}
+#start{display:flex;align-items:center;justify-content:center}
+#start button{background:#21151c;color:#fff0f6;border:1px solid #a77b90;border-radius:999px;padding:15px 42px;font:700 20px Georgia,serif;cursor:pointer}
+#intro{display:none;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:clamp(25px,6vw,38px);line-height:1.5;color:#ffe0ec;opacity:0;transition:opacity 1s ease}
+#intro.visible{opacity:1}
+#gift{display:none;flex-direction:column;align-items:center;padding:0 16px 10px}
+.bouquet{height:36svh;width:100%;display:flex;justify-content:center;align-items:center;padding:8px 0;background:#050505;flex:none}
+.bouquet img{max-width:90%;max-height:34svh;width:auto;height:auto;object-fit:contain;display:block}
+.window{position:relative;width:100%;max-width:720px;height:64svh;overflow:hidden;mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 91%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 91%,transparent 100%)}
+.letter{position:absolute;top:100%;left:0;width:100%;padding:8px 5px 34px;white-space:pre-wrap;text-align:center;color:#fff0f6;font-size:clamp(18px,4.5vw,23px);font-weight:700;line-height:1.7;animation:scrollLetter 230s linear .5s forwards}
+@keyframes scrollLetter{from{transform:translateY(0)}to{transform:translateY(calc(-100% - 64svh))}}
+</style>
+</head>
+<body>
+<section id="start"><button id="startButton" type="button">Старт ❤️</button></section>
+<section id="intro">Я приготовил для тебя кое-что…<br>Надеюсь, тебе понравится ❤️</section>
+<section id="gift">
+  <div class="bouquet"><img src="daisy-bouquet.gif" alt="Анимированный букет ромашек"></div>
+  <div class="window"><div class="letter">хочу сказать тебе большое спасибо за все время, которое мы провели вместе. я тебе очень благодарен за каждую неделю, день, час, минуту, секунду, которую ты провела со мной. я очень ценю время, проведённое с тобой. мне нравится проводить с тобой это время, говорить на глупые темы, серьёзные темы не важно. любая наша переписка для меня как что-то очень значимое. мне нравится, что с тобой не нужно включать мозги, придумывать что-то, говорить, чтобы начать разговор. с тобой легко, и мне это нравится.
+
+какой-либо бы я тебе написал, я сразу же превращаюсь в маленького илюшку, который верит в чудеса, и у него светятся глазки от любого твоего сообщения. как первые разы мы переписывались, я даже и не думал, что ты станешь настолько дорогим мне человеком.
+
+очень благодарен, что тогда ты пошла со мной, когда уходил с группы, писала мне. ты сделала то, что хотела, и получилось у тебя это быстро.
+
+ещё хочу сказать спасибо за то, что терпишь мои выходки, мои перепады настроения, то мой холод, то моё резкое отсутствие интереса к общению, за то, что терпишь, помогаешь мне с моей усталостью, хотя сама не лучше, за то, что ходишь со мной играть, много смотришь мои демки. вот это то, что, прям не знаю, как так объяснить, но оно прям в самое сердце. очень приятно, что ты интересуешься моими интересами, поддерживаешь в них. это очень прям трогательно.
+
+ещё хотел бы сказать то, что, когда ты мне пишешь либо мы просто проводим с тобой время, у меня наступает дикое спокойствие. вся тревожность, которая есть, с тобой она исчезает, как ёжик в тумане. такие прям чувства сжимания, вот не знаю, прям пиздец, как с тобой ахуено.
+
+выделю ещё твоё отношение ко мне. вот, может, странным быть, но ты первая, кто ко мне относится настолько тепло. твои переживания, твоя нежность, забота первое, что я испытывал настолько выразительно, настолько искренне. я очень ценю это. каждую мелочь, которую ты даёшь мне, я её очень ценю и буду помнить очень долго.
+
+мне нравится в тебе абсолютно всё, начиная с внешности, заканчивая мелочами в твоём характере. очень нравятся твои глаза, очень красивые. твоя мордашка очень милая и такая постоянно недовольная, очень нравится.
+
+хотелось бы, чтобы у тебя всё было хорошо, чтобы ты меньше грустила, а больше смеялась, не переживала за меня, такого дурачка, улыбалась и, самое главное, не болела. чтобы у тебя было много счастливых моментов и поводов для радости. хочу видеть тебя счастливой и знать, что у тебя всё прекрасно, потужно и добре.
+
+хочу, чтобы ты понимала, насколько ты мне дорога, насколько мне нужна. мне нравится всё в тебе внешность, характер, твои мысли, твоё отношение ко мне, твоя любовь и всё, что связано с тобой. мне нравится, я тебя очень сильно люблю и очень рад, что ты появилась в моей жизни. спасибо тебе, что ты со мной, что ты такая, какая ты есть, за твоё время, заботу, нежность и за все моменты, которые мы проводим вместе. очень хочется, чтобы дальше было ещё больше и всьо круто, что бы было у нас.
+
+и если у меня получится осуществить свою мечту, я сделаю отдельную часть места, где будут произрастать ромашки, и это место не будет давать забывать про тебя, будет напоминать все те хорошие и милые моменты с тобой. ты очень мне важна. я тебя обожаю и цьомаю❤️</div></div>
+</section>
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();}
+document.getElementById('startButton').addEventListener('click',()=>{
+ document.getElementById('start').style.display='none';
+ const intro=document.getElementById('intro');
+ intro.style.display='flex';
+ requestAnimationFrame(()=>intro.classList.add('visible'));
+ setTimeout(()=>{
+  intro.style.display='none';
+  document.getElementById('gift').style.display='flex';
+ },3400);
+});
+</script>
+</body>
+</html>
