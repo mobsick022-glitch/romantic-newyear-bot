@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#FCE4EC">
+<title>Для тебя ❤️</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--rose:#FCE4EC;--powder:#F8D4E1;--card:#FFF1F5;--accent:#EFAFC4;--plum:#543746;--glass:rgba(255,241,245,.72);--line:rgba(255,255,255,.78)}
+html,body{margin:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 0%,#fff7fa 0%,#FCE4EC 48%,#F8D4E1 100%);color:var(--plum);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 15% 25%,rgba(255,255,255,.76),transparent 38%),radial-gradient(ellipse at 85% 70%,rgba(239,175,196,.22),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.35),transparent 50%)}
+#start,#intro,#gift{position:relative;z-index:1;width:100%;height:100vh;height:100svh;background:transparent;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#start{display:flex;align-items:center;justify-content:center}
+#start button{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(248,212,225,.78));color:#654052;border:1px solid var(--line);border-radius:999px;padding:15px 42px;font:700 20px Georgia,serif;cursor:pointer;box-shadow:0 10px 35px rgba(193,123,151,.16),0 0 24px rgba(255,255,255,.72),inset 0 1px rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-shadow:0 1px 12px rgba(255,255,255,.55)}
+#intro{display:none;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:clamp(25px,6vw,38px);line-height:1.5;color:#654052;opacity:0;transition:opacity 1s ease;text-shadow:0 2px 22px rgba(255,255,255,.8)}
+#intro.visible{opacity:1}
+#gift{display:none;flex-direction:column;align-items:center;padding:0 16px calc(10px + env(safe-area-inset-bottom))}
+.bouquet{height:36svh;width:100%;display:flex;justify-content:center;align-items:center;padding:8px 0;background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(248,212,225,.22));border:1px solid rgba(255,255,255,.68);border-radius:0 0 26px 26px;flex:none;box-shadow:0 12px 36px rgba(193,123,151,.12),0 0 22px rgba(255,255,255,.55),inset 0 1px rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bouquet img{max-width:90%;max-height:34svh;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 8px 18px rgba(239,175,196,.24))}
+.window{position:relative;width:100%;max-width:720px;height:64svh;overflow:hidden;margin-top:10px;border:1px solid rgba(255,255,255,.75);border-radius:24px;background:linear-gradient(145deg,rgba(255,241,245,.88),rgba(248,212,225,.62));box-shadow:0 14px 38px rgba(193,123,151,.16),0 0 25px rgba(255,255,255,.48),inset 0 1px rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 91%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 91%,transparent 100%)}
+.letter{position:absolute;top:100%;left:0;width:100%;padding:8px 12px 34px;white-space:pre-wrap;text-align:center;color:#543746;font-size:clamp(18px,4.5vw,23px);font-weight:700;line-height:1.7;text-shadow:0 1px 2px rgba(255,255,255,.55);animation:scrollLetter 230s linear .5s forwards}
+.snow{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.flake{position:absolute;top:-12vh;left:var(--x);color:rgba(225,139,172,.72);font-size:var(--size);opacity:var(--opacity);text-shadow:0 0 9px rgba(255,255,255,.9);animation:fall var(--duration) linear var(--delay) infinite,drift 6s ease-in-out var(--delay) infinite alternate}
+@keyframes fall{to{transform:translate3d(0,115vh,0) rotate(360deg)}}
+@keyframes drift{from{margin-left:-12px}to{margin-left:16px}}
+@keyframes scrollLetter{from{transform:translateY(0)}to{transform:translateY(calc(-100% - 64svh))}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.letter{animation-duration:230s}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true">
+  <span class="flake" style="--x:5%;--size:12px;--opacity:.65;--duration:17s;--delay:-4s">♥</span>
+  <span class="flake" style="--x:18%;--size:8px;--opacity:.5;--duration:21s;--delay:-12s">♡</span>
+  <span class="flake" style="--x:31%;--size:14px;--opacity:.7;--duration:19s;--delay:-7s">♥</span>
+  <span class="flake" style="--x:47%;--size:9px;--opacity:.55;--duration:23s;--delay:-16s">♥</span>
+  <span class="flake" style="--x:62%;--size:13px;--opacity:.6;--duration:18s;--delay:-9s">♡</span>
+  <span class="flake" style="--x:76%;--size:8px;--opacity:.5;--duration:22s;--delay:-2s">♥</span>
+  <span class="flake" style="--x:91%;--size:14px;--opacity:.7;--duration:20s;--delay:-14s">♥</span>
+</div>
+<section id="start"><button id="startButton" type="button">Старт ❤️</button></section>
+<section id="intro">Я приготовил для тебя кое-что…<br>Надеюсь, тебе понравится ❤️</section>
+<section id="gift">
+  <div class="bouquet"><img src="daisy-bouquet.gif" alt="Анимированный букет ромашек"></div>
+  <div class="window"><div class="letter">хочу сказать тебе большое спасибо за все время, которое мы провели вместе. я тебе очень благодарен за каждую неделю, день, час, минуту, секунду, которую ты провела со мной. я очень ценю время, проведённое с тобой. мне нравится проводить с тобой это время, говорить на глупые темы, серьёзные темы не важно. любая наша переписка для меня как что-то очень значимое. мне нравится, что с тобой не нужно включать мозги, придумывать что-то, говорить, чтобы начать разговор. с тобой легко, и мне это нравится.
+
+какой-либо бы я тебе написал, я сразу же превращаюсь в маленького илюшку, который верит в чудеса, и у него светятся глазки от любого твоего сообщения. как первые разы мы переписывались, я даже и не думал, что ты станешь настолько дорогим мне человеком.
+
+очень благодарен, что тогда ты пошла со мной, когда уходил с группы, писала мне. ты сделала то, что хотела, и получилось у тебя это быстро.
+
+ещё хочу сказать спасибо за то, что терпишь мои выходки, мои перепады настроения, то мой холод, то моё резкое отсутствие интереса к общению, за то, что терпишь, помогаешь мне с моей усталостью, хотя сама не лучше, за то, что ходишь со мной играть, много смотришь мои демки. вот это то, что, прям не знаю, как так объяснить, но оно прям в самое сердце. очень приятно, что ты интересуешься моими интересами, поддерживаешь в них. это очень прям трогательно.
+
+ещё хотел бы сказать то, что, когда ты мне пишешь либо мы просто проводим с тобой время, у меня наступает дикое спокойствие. вся тревожность, которая есть, с тобой она исчезает, как ёжик в тумане. такие прям чувства сжимания, вот не знаю, прям пиздец, как с тобой ахуено.
+
+выделю ещё твоё отношение ко мне. вот, может, странным быть, но ты первая, кто ко мне относится настолько тепло. твои переживания, твоя нежность, забота первое, что я испытывал настолько выразительно, настолько искренне. я очень ценю это. каждую мелочь, которую ты даёшь мне, я её очень ценю и буду помнить очень долго.
+
+мне нравится в тебе абсолютно всё, начиная с внешности, заканчивая мелочами в твоём характере. очень нравятся твои глаза, очень красивые. твоя мордашка очень милая и такая постоянно недовольная, очень нравится.
+
+хотелось бы, чтобы у тебя всё было хорошо, чтобы ты меньше грустила, а больше смеялась, не переживала за меня, такого дурачка, улыбалась и, самое главное, не болела. чтобы у тебя было много счастливых моментов и поводов для радости. хочу видеть тебя счастливой и знать, что у тебя всё прекрасно, потужно и добре.
+
+хочу, чтобы ты понимала, насколько ты мне дорога, насколько мне нужна. мне нравится всё в тебе внешность, характер, твои мысли, твоё отношение ко мне, твоя любовь и всё, что связано с тобой. мне нравится, я тебя очень сильно люблю и очень рад, что ты появилась в моей жизни. спасибо тебе, что ты со мной, что ты такая, какая ты есть, за твоё время, заботу, нежность и за все моменты, которые мы проводим вместе. очень хочется, чтобы дальше было ещё больше и всьо круто, что бы было у нас.
+
+и если у меня получится осуществить свою мечту, я сделаю отдельную часть места, где будут произрастать ромашки, и это место не будет давать забывать про тебя, будет напоминать все те хорошие и милые моменты с тобой. ты очень мне важна. я тебя обожаю и цьомаю❤️</div></div>
+</section>
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();}
+document.getElementById('startButton').addEventListener('click',()=>{
+ document.getElementById('start').style.display='none';
+ const intro=document.getElementById('intro');
+ intro.style.display='flex';
+ requestAnimationFrame(()=>intro.classList.add('visible'));
+ setTimeout(()=>{
+  intro.style.display='none';
+  document.getElementById('gift').style.display='flex';
+ },3400);
+});
+</script>
+</body>
+</html>
